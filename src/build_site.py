@@ -228,7 +228,7 @@ hero_bg = (
     + '<div class="hs">' + picture('hk-harbour-ferry', "China travel: the Star Ferry crossing Victoria Harbour in Hong Kong in daylight, with the skyline behind", eager=True, pos='50% center', w=1800, h=1230) + '</div>'
     + '<div class="hs">' + picture('hk-harbour-dusk', "China travel: Victoria Harbour and the Hong Kong skyline at blue hour, seen from Victoria Peak", eager=True, pos='50% 45%', w=1800, h=906) + '</div>'
     + '</div>'
-    + '<p class="hero-caps" aria-hidden="true"><span>Hong Kong · Victoria Harbour in daylight</span><span>Hong Kong · Star Ferry on the harbour</span><span>Hong Kong · Victoria Harbour at dusk</span></p>'
+    + '<p class="hero-caps" aria-hidden="true"><span>Victoria Harbour · daylight</span><span>Star Ferry on the harbour</span><span>Victoria Harbour · dusk</span></p>'
 )
 s = slide(0, 'cover', None, '', None, 'shade-cover', inner, bg_html=hero_bg)
 b = below('', f'''<p class="eyebrow dark">Welcome</p><h2>China travel, hospital visits and China medical travel support</h2>
