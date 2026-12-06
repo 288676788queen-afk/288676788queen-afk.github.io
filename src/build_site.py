@@ -26,6 +26,7 @@ CREDITS = ('Photos from Wikimedia Commons, resized and compressed for web: '
  '<a href="https://commons.wikimedia.org/wiki/File:Overlook_Hong_Kong_Island_north_coast,_Victoria_Harbour_and_Kowloon_from_middle_section_of_Lugard_Road_at_daytime_(enlarged_version_and_better_contrast,_revised).jpg">Victoria Harbour in daylight from Lugard Road by Exploringlife</a> (CC BY-SA 4.0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:On_Victoria_Harbour._Hong_Kong._(29698588556).jpg">Star Ferry on Victoria Harbour by Bernard Spragg</a> (CC0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:Skyline_and_Victoria_Harbour_at_dusk,_view_from_Victoria_Peak,_Hong_Kong,_China_-_%E9%A6%99%E6%B8%AF%EF%BC%8C%E4%B8%AD%E5%9B%BD_(16215094838).jpg">Victoria Harbour at dusk from the Peak by Romain Pontida</a> (CC BY-SA 2.0) · '
+ '<a href="https://commons.wikimedia.org/wiki/File:Repulse_Bay_201501.jpg">Repulse Bay by Wing1990hk</a> (CC BY 3.0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:Canton_Tower_at_Night_20230722.jpg">Canton Tower by Tim Wu</a> (CC BY-SA 4.0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:Night_of_Civic_Center_Shenzhen_from_Lianhua_Mountain.jpg">Shenzhen Civic Center by Sparktour</a> (CC BY-SA 4.0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:Dim_Sum_Breakfast.jpg">Dim sum steamer table by afterdog</a> (CC0) · '
@@ -223,12 +224,11 @@ inner = f'''    <p class="eyebrow">China travel guide &nbsp;·&nbsp; Medical vis
     </div>
     <div class="chips" aria-label="Jump to a slide">{chips}</div>'''
 hero_bg = (
-    '<div class="hero-slides" aria-hidden="true">'
-    + '<div class="hs">' + picture('hk-harbour-day', "China travel: Victoria Harbour and the Hong Kong and Kowloon skylines in daylight, seen from Lugard Road on Victoria Peak", eager=True, pos='50% 40%', w=1800, h=1350) + '</div>'
-    + '<div class="hs">' + picture('hk-harbour-ferry', "China travel: the Star Ferry crossing Victoria Harbour in Hong Kong in daylight, with the skyline behind", eager=True, pos='50% center', w=1800, h=1230) + '</div>'
-    + '<div class="hs">' + picture('hk-harbour-dusk', "China travel: Victoria Harbour and the Hong Kong skyline at blue hour, seen from Victoria Peak", eager=True, pos='50% 45%', w=1800, h=906) + '</div>'
+    '<div class="hero-slides two" aria-hidden="true">'
+    + '<div class="hs">' + picture('hk-harbour-dusk', "China travel: Victoria Harbour and the Hong Kong skyline at blue hour, seen from The Peak", eager=True, pos='58% 38%', w=1800, h=906) + '</div>'
+    + '<div class="hs">' + picture('repulse-bay', "Repulse Bay beach in Hong Kong on a clear day, with turquoise water and a blue sky", eager=True, pos='62% 48%', w=2112, h=1408) + '</div>'
     + '</div>'
-    + '<p class="hero-caps" aria-hidden="true"><span>Victoria Harbour · daylight</span><span>Star Ferry on the harbour</span><span>Victoria Harbour · dusk</span></p>'
+    + '<p class="hero-caps" aria-hidden="true"><span>Victoria Peak · blue hour</span><span>Repulse Bay</span></p>'
 )
 s = slide(0, 'cover', None, '', None, 'shade-cover', inner, bg_html=hero_bg)
 b = below('', f'''<p class="eyebrow dark">Welcome</p><h2>China travel, hospital visits and China medical travel support</h2>
