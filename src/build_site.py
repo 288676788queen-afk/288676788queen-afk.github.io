@@ -29,14 +29,7 @@ CREDITS = ('Photos from Wikimedia Commons, resized and compressed for web: '
  '<a href="https://commons.wikimedia.org/wiki/File:Repulse_Bay_201501.jpg">Repulse Bay by Wing1990hk</a> (CC BY 3.0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:Canton_Tower_at_Night_20230722.jpg">Canton Tower by Tim Wu</a> (CC BY-SA 4.0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:Night_of_Civic_Center_Shenzhen_from_Lianhua_Mountain.jpg">Shenzhen Civic Center by Sparktour</a> (CC BY-SA 4.0) · '
- '<a href="https://commons.wikimedia.org/wiki/File:Dim_Sum_Breakfast.jpg">Dim sum steamer table by afterdog</a> (CC0) · '
- '<a href="https://commons.wikimedia.org/wiki/File:Ha_Gow_(Cantonese_Shrimp_Dumplings).jpeg">Har gow by ZhengZhou</a> (CC BY-SA 4.0) · '
- '<a href="https://commons.wikimedia.org/wiki/File:04_Siu_Mai_-_East_Harbor_Seafood_Palace.jpg">Siu mai by jasonlam</a> (CC BY-SA 2.0) · '
- '<a href="https://commons.wikimedia.org/wiki/File:07_Char_Siu_Bao_-_Steamed_Pork_Buns_-_East_Harbor_Seafood_Palace.jpg">Char siu bao by jasonlam</a> (CC BY-SA 2.0) · '
- '<a href="https://commons.wikimedia.org/wiki/File:A_Rice_noodles_roll_from_Fat_Kee_Congee_and_Rice_Noodle_Rolls.jpg">Cheung fun by Peachyeung316</a> (CC BY-SA 4.0) · '
- '<a href="https://commons.wikimedia.org/wiki/File:Two_Egg_Tarts_CC_02_HK.jpg">Egg tarts by CCheungimm</a> (CC BY-SA 3.0) · '
- '<a href="https://commons.wikimedia.org/wiki/File:Simple_one_person_of_Yum_Cha_in_the_Chinese_Restaurant_at_Tsuen_Wan.jpg">Morning-tea teapot by Peachyeung316</a> (CC BY-SA 4.0) · '
- '<a href="https://commons.wikimedia.org/wiki/File:Star_ferry_Day_star.jpg">Star Ferry pier by Thehistorianisaac</a> (CC0) · '
+ '<a href="https://commons.wikimedia.org/wiki/File:Dim_Sum_Breakfast.jpg">Dim sum steamer table by afterdog</a> (CC0) · '  '<a href="https://commons.wikimedia.org/wiki/File:Star_ferry_Day_star.jpg">Star Ferry pier by Thehistorianisaac</a> (CC0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:Aerial_View,_Canton_Fair_Complex_20230701-A.jpg">Canton Fair Complex aerial view by Tim Wu</a> (CC BY-SA 4.0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg">Stethoscope still life by Jacek Halicki</a> (CC BY-SA 4.0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:Asian_Elephant_at_Chimelong_Safari_Park,_Guangzhou.jpg">Asian elephant at Chimelong Safari Park by Haiqal08</a> (CC BY-SA 4.0) · '
@@ -62,7 +55,7 @@ def head(title, desc, slug, og_img, extra_ld=''):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0d6e56">
+<meta name="theme-color" content="#eefaf3">
 <!-- Google Search Console HTML-tag verification: replace the line below with the tag Google gives you -->
 <!-- <meta name="google-site-verification" content="PASTE_CODE_HERE"> -->
 <meta property="og:type" content="website">
@@ -276,50 +269,49 @@ page(2, 'China Travel Guide: Local Guide & Sightseeing in Guangzhou, Shenzhen an
 
 
 # ---------- Chimelong (inserted after Travel)
-inner = f'''    <p class="eyebrow">Guangzhou &nbsp;·&nbsp; Chimelong attractions</p>
-    <h1>Chimelong Safari Park &amp; International Circus</h1>
-    <p class="lead">Two well-known attractions in Guangzhou's Panyu district. I can assist with ticket booking and accompany you on the day.</p>
-    {bullets([("Chimelong Safari Park 长隆野生动物世界","A large wildlife park in Guangzhou's Panyu district"),
-              ("Chimelong International Circus 长隆国际大马戏","A large-scale circus performance at Chimelong Resort"),
-              ("Ticket booking","I can assist with booking; prices are set by Chimelong and checked together with you"),
-              ("Accompaniment","Travel to the park, orientation and interpreting on the day")])}
-    {ctas('<a class="btn btn-ghost" href="#more">More details ↓</a>')}'''
-s = slide(3, 'std', 'chimelong-safari', 'An Asian elephant standing in the shade at Chimelong Safari Park in Guangzhou, with trees behind', '40% center', 'shade-bottom', inner)
-b = below('', '''<p class="eyebrow dark" id="more">Plan your visit</p><h2>A day at Chimelong</h2>
+inner = f"""    <p class="eyebrow">Guangzhou &nbsp;·&nbsp; Chimelong attractions</p>
+    <h1>An evening at the Chimelong International Circus</h1>
+    <p class="lead">The International Circus, Chimelong Safari Park, and seasonal night events at Chimelong Paradise in Guangzhou's Panyu district. I can assist with ticket booking and accompany you on the day.</p>
+    {bullets([("Chimelong International Circus 长隆国际大马戏","A large-scale evening performance of acrobatics, lighting and music"),
+              ("Chimelong Safari Park 长隆野生动物世界","A large wildlife park in Panyu, Guangzhou"),
+              ("Seasonal Halloween nights","Haunted experience halls at Chimelong Paradise, when the festival is on"),
+              ("Ticket booking and accompaniment","I help you check current times and can go with you")])}
+    {ctas('<a class="btn btn-ghost" href="#more">More details ↓</a>')}"""
+s = slide(3, 'std', 'chimelong-circus', 'The stage at the Chimelong International Circus lit up at night with lights and fountains, as the audience watches', '50% 60%', 'shade-bottom', inner)
+b = below('', """<p class="eyebrow dark" id="more">An evening at Chimelong</p>
+<h2>The International Circus, the safari park, and seasonal Halloween nights</h2>
 <div class="two">
-<div><h3>Chimelong Safari Park 长隆野生动物世界</h3><p>A wildlife park in Panyu, Guangzhou, where you can see animals from around the world. The site is extensive; a full day and comfortable footwear are recommended.</p></div>
-<div><h3>Chimelong International Circus 长隆国际大马戏</h3><p>A large-scale circus performance with acrobats, lighting and music, held at Chimelong Resort. Showtimes vary; I will confirm them with you in advance.</p>
-<div class="shot">''' + picture('chimelong-circus', 'The stage at the Chimelong International Circus lit up with lights and fountains while the audience watches', w=1400, h=788) + '''</div></div>
+<div><h3>Chimelong International Circus 长隆国际大马戏</h3><p>A large-scale circus performance at Chimelong Resort in Panyu, with acrobatics, lighting and music in a purpose-built theatre. The official programme lists a regular start in the evening; on some dates there is also an earlier performance. Showtimes and the programme can change. I will confirm the day's timetable with you and can accompany you to the performance.</p>
+<div class="shot">""" + picture('chimelong-circus', 'The stage at the Chimelong International Circus lit up at night with lights and fountains, as the audience watches', w=1400, h=788) + """</div></div>
+<div><h3>Chimelong Safari Park 长隆野生动物世界</h3><p>A wildlife park in Panyu, Guangzhou, where you can see animals from around the world. The site is extensive; a full day and comfortable footwear are recommended.</p>
+<div class="shot">""" + picture('chimelong-safari', 'An Asian elephant standing in the shade at Chimelong Safari Park in Guangzhou, with trees behind', w=1600, h=1065) + """</div></div>
 </div>
-<p class="sub">Chimelong Resort is served by Hanxi Changlong metro station in Panyu. I can plan the route with you and meet you there.</p>''' + note('Ticket prices, opening hours and showtimes are set by Chimelong and can change – I assist you in checking current information and booking, and can accompany you if you wish. Tickets, transport and meals are paid separately. See <a href="/pricing/">Pricing</a>. Not affiliated with Chimelong.'))
+<div class="feature">
+<p class="eyebrow dark">Seasonal night events</p>
+<h3>Halloween nights at Chimelong Paradise 长隆欢乐世界</h3>
+<p>Each year, Chimelong Paradise (长隆欢乐世界), also in the Panyu resort, holds a seasonal Halloween festival (玩圣节). During that festival the park opens indoor haunted experience halls (惊悚体验馆) — a theatrical, night-time attraction with dim lighting and costumed performers. Chimelong's official notices state that these halls are open only during the annual festival, and that opening dates follow the park's published schedule. This is not a year-round attraction. I can check the current dates with you and accompany you if the festival falls during your visit.</p>
+<p class="sub">Official information: <a href="https://www.chimelong.com/gz/chimelongparadise/news/1729.html">Chimelong Paradise notice on the haunted experience halls</a> · <a href="https://www.chimelong.com/activity/wsj/">Chimelong Halloween festival</a> · <a href="https://www.chimelong.com/gz/circus/">Chimelong International Circus</a> · <a href="https://www.chimelong.com/gz/hours/">opening hours and showtimes</a>.</p>
+</div>
+<p class="sub" style="margin-top:28px">Chimelong Resort is served by Hanxi Changlong metro station in Panyu. I can plan the route with you and meet you there.</p>""" + note('Ticket prices, opening hours and showtimes are set by Chimelong and can change – I assist you in checking current information and booking, and can accompany you if you wish. Tickets, transport and meals are paid separately. See <a href="/pricing/">Pricing</a>. Not affiliated with Chimelong.'))
 page(3, 'Chimelong Safari Park & Chimelong International Circus, Guangzhou | Ticket Booking Assistance | Queen Li',
      'Visiting Chimelong Safari Park (长隆野生动物世界) and Chimelong International Circus (长隆国际大马戏) in Guangzhou? A local guide can assist with ticket booking, travel to Panyu and interpreting.',
-     'chimelong-safari.jpg', s, b)
+     'chimelong-circus.jpg', s, b)
 
 # ---------- 4 Medical
-inner = f'''    <p class="eyebrow">Service &nbsp;·&nbsp; Medical visit assistance</p>
+inner = f"""    <p class="eyebrow">Service &nbsp;·&nbsp; Medical visit assistance</p>
     <h1>Hospital visits in China for international patients</h1>
-    <p class="lead">China medical travel support at a Guangzhou hospital, a Shenzhen hospital appointment or a Hong Kong hospital appointment: I accompany you to register, see the doctor and interpret. I assist with registration, appointments and interpreting only, and provide no medical treatment.</p>
-    {bullets([("Accompaniment","To the hospital or clinic, in all three cities"),
-              ("Registration &amp; appointments".replace('&amp;','&'),"Arranged with you from start to finish"),
-              ("Talking with doctors","Interpreting between English, Cantonese and Mandarin"),
-              ("Hospitals used to international patients","25 officially designated in Guangdong, 17 in Guangzhou")])}
-    <p class="note on-slide">China medical travel support is limited to registration, appointments, accompaniment and interpreting. I am not a doctor, I provide no medical treatment, and I do not give medical advice.</p>
-    {ctas('<a class="btn btn-ghost" href="#more">How it works ↓</a>')}'''
+    <p class="lead">I accompany you to hospital visits in Guangzhou, Shenzhen and Hong Kong.</p>
+    {bullets([("Appointment booking and registration","Arranged with you from start to finish"),
+              ("Accompaniment to the hospital","I go with you on the day"),
+              ("Interpreting","English, Cantonese and Mandarin"),
+              ("Directions and payment","Help finding your way and paying at the hospital")])}
+    <p class="note on-slide strong">Assistance with registration and interpreting only. No medical treatment or advice is provided.</p>
+    {ctas()}
+    <p class="fact-line">Guangdong has officially designated 25 international medical service pilot hospitals, 17 of them in Guangzhou. <a href="https://www.gd.gov.cn/zwgk/zdlyxxgkzl/ylws/content/post_4875453.html">Guangdong government, March 2026</a>.</p>"""
 s = slide(4, 'std medical-bg', 'medical', 'Stethoscope on a plain background, illustrating hospital visit assistance in China for international patients. No hospital is shown or implied.', '50% center', 'medical-bg', inner)
-b = below('', '''<p class="eyebrow dark" id="more">What to expect</p><h2>A hospital appointment in China, step by step</h2>
-<ol class="steps">
-<li><span>1</span><h3>Tell me what you need</h3><p>The city, when you would like to go, and the hospital or department if you know it. I will help you find a suitable hospital or international clinic.</p></li>
-<li><span>2</span><h3>Registration &amp; appointment</h3><p>I arrange registration and booking with you, so that you do not need to manage the registration counter alone.</p></li>
-<li><span>3</span><h3>See the doctor</h3><p>I accompany you and interpret between English, Cantonese and Mandarin during the consultation and any tests.</p></li>
-</ol>
-<div class="facts-box"><h3>Good to know</h3>
-<ul><li>Guangdong's health authorities have officially designated <b>25 hospitals</b> as pilot providers of international medical services, <b>17 of them in Guangzhou</b> (<a href="https://www.gd.gov.cn/zwgk/zdlyxxgkzl/ylws/content/post_4875453.html">Guangdong government, March 2026</a>; <a href="https://www.gz.gov.cn/guangzhouinternational/home/citynews/content/post_10837085.html">Guangzhou government</a>). Hong Kong also has well-established hospitals and clinics used to international patients.</li>
-<li>At the pilot hospitals, international medical services are for self-paying patients or those with international commercial insurance (Guangdong government). Hospital fees are paid by you directly to the hospital.</li>
-<li>Emergency: call <b>120</b> (ambulance, mainland China) or <b>999</b> (Hong Kong).</li></ul></div>''' + note('China medical travel support covers registration, appointments, accompaniment and interpreting only. I provide no medical treatment and do not give medical advice. All medical decisions are between you and your doctor.'))
 page(4, 'China Medical Travel & Hospital Visits | Guangzhou, Shenzhen, Hong Kong',
      'China medical travel and hospital visit assistance for international patients: Guangzhou, Shenzhen and Hong Kong hospital registration, appointments, accompaniment and interpreting only. No medical treatment is provided, and this is not medical advice.',
-     'medical.jpg', s, b)
+     'medical.jpg', s)
 
 # ---------- 5 Food
 inner = f'''    <p class="eyebrow">Service &nbsp;·&nbsp; Cantonese morning tea</p>
@@ -337,12 +329,13 @@ b = below('', f'''<p class="eyebrow dark" id="menu">The table</p>
 <h2>A formal introduction to yum cha</h2>
 <p class="big">Yum cha is how Guangdong starts the day: a pot of tea, small plates to share, and unhurried conversation. Dishes arrive throughout the meal. I will help you choose, order and understand what is served.</p>
 <div class="dishes">
-<div>{picture('dish-hargow', 'Har gow: shrimp dumplings in a thin, translucent wrapper, arranged in a bamboo steamer', w=800, h=600)}<h3>Har gow 蝦餃</h3><p>Shrimp dumplings in a thin, translucent wheat-starch wrapper. A classic test of a kitchen\'s skill.</p></div>
-<div>{picture('dish-siumai', 'Siu mai: open-topped pork and shrimp dumplings in a bamboo steamer', w=640, h=480)}<h3>Siu mai 燒賣</h3><p>Open-topped dumplings of minced pork and shrimp, often finished with a small piece of roe or carrot.</p></div>
-<div>{picture('dish-charsiubao', 'Char siu bao: steamed buns filled with Cantonese barbecue pork, in a bamboo steamer', w=640, h=480)}<h3>Char siu bao 叉燒包</h3><p>Soft steamed buns filled with Cantonese barbecue pork in a slightly sweet sauce.</p></div>
-<div>{picture('dish-cheungfun', 'Cheung fun: steamed rice noodle rolls dressed with soy sauce on a plate', w=800, h=600)}<h3>Cheung fun 腸粉</h3><p>Steamed rice noodle rolls, typically filled with shrimp, beef or fried dough, and dressed with a light soy sauce.</p></div>
-<div>{picture('dish-eggtart', 'Hong Kong egg tarts: two crisp pastry shells filled with smooth egg custard', w=704, h=808)}<h3>Egg tarts 蛋撻</h3><p>A crisp pastry shell with a smooth, lightly sweet egg custard. Often taken towards the end of the meal.</p></div>
-<div>{picture('yumcha-tea', 'A teapot and cups on a Cantonese morning tea table', w=1200, h=900)}<h3>Tea 茶</h3><p>Pu-erh, oolong or jasmine are the usual choices. The pot is kept on the table and refilled throughout.</p></div>
+<div><h3>Har gow 蝦餃</h3><p>Shrimp dumplings in a thin, translucent wheat-starch wrapper. A classic test of a kitchen's skill.</p></div>
+<div><h3>Siu mai 燒賣</h3><p>Open-topped dumplings of minced pork and shrimp, often finished with a small piece of roe or carrot.</p></div>
+<div><h3>Char siu bao 叉燒包</h3><p>Soft steamed buns filled with Cantonese barbecue pork in a slightly sweet sauce.</p></div>
+<div><h3>Cheung fun 腸粉</h3><p>Steamed rice noodle rolls, typically filled with shrimp, beef or fried dough, and dressed with a light soy sauce.</p></div>
+<div><h3>Egg tarts 蛋撻</h3><p>A crisp pastry shell with a smooth, lightly sweet egg custard. Often taken towards the end of the meal.</p></div>
+<div><h3>Tea 茶</h3><p>Pu-erh, oolong or jasmine are the usual choices. The pot is kept on the table and refilled throughout.</p></div>
+</div>
 </div>
 <p class="eyebrow dark" id="etiquette">Customs at the table</p>
 <h2>Tea etiquette</h2>
