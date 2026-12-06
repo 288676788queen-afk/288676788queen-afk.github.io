@@ -8,7 +8,12 @@ SPEC = {  # name: (commons file, width, jpeg quality)
     'hk-harbour': ('Hong Kong Harbour Night 2019-06-11.jpg', 1800, 74),
     'guangzhou':  ('Canton Tower at Night 20230722.jpg', 1200, 76),
     'shenzhen':   ('Night of Civic Center Shenzhen from Lianhua Mountain.jpg', 1200, 76),
-    'yumcha':     ('Simple one person of Yum Cha in the Chinese Restaurant at Tsuen Wan.jpg', 1200, 76),
+    'yumcha':     ('Simple one person of Yum Cha in the Chinese Restaurant at Tsuen Wan.jpg', 1800, 74),
+    'starferry':  ('Star ferry Day star.jpg', 1800, 74),
+    'hospital':   ('Zhujiang Hospital of Southern Medical University 20241015-27.jpg', 1600, 76),
+    'chimelong-safari': ('Asian Elephant at Chimelong Safari Park, Guangzhou.jpg', 1600, 76),
+    'chimelong-circus': ('2025 Chimelong International Circus 06.jpg', 1400, 74),
+    'cantonfair': ('Aerial View, Canton Fair Complex 20230701-A.jpg', 1600, 74),
 }
 def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
