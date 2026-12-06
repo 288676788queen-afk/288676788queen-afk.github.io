@@ -23,9 +23,9 @@ SLIDES = [  # slug, menu label, short label
 def url(slug): return '/' if slug == '' else f'/{slug}/'
 
 CREDITS = ('Photos from Wikimedia Commons, resized and compressed for web: '
- '<a href="https://commons.wikimedia.org/wiki/File:Hong_Kong_Harbour_Night_2019-06-11.jpg">Hong Kong Harbour from the Peak by Benh LIEU SONG</a> (CC BY-SA 4.0) · '
- '<a href="https://commons.wikimedia.org/wiki/File:Vista_del_Puerto_de_Victoria_desde_Kowloon,_Hong_Kong,_2013-08-11,_DD_18.JPG">Victoria Harbour from Kowloon by Diego Delso</a> (CC BY-SA 3.0) · '
- '<a href="https://commons.wikimedia.org/wiki/File:2024-12-27_View_of_Wan_Chai_from_Tsim_Sha_Tsui_at_night.jpg">Victoria Harbour from Tsim Sha Tsui by Alexkom000</a> (CC BY 4.0) · '
+ '<a href="https://commons.wikimedia.org/wiki/File:Overlook_Hong_Kong_Island_north_coast,_Victoria_Harbour_and_Kowloon_from_middle_section_of_Lugard_Road_at_daytime_(enlarged_version_and_better_contrast,_revised).jpg">Victoria Harbour in daylight from Lugard Road by Exploringlife</a> (CC BY-SA 4.0) · '
+ '<a href="https://commons.wikimedia.org/wiki/File:On_Victoria_Harbour._Hong_Kong._(29698588556).jpg">Star Ferry on Victoria Harbour by Bernard Spragg</a> (CC0) · '
+ '<a href="https://commons.wikimedia.org/wiki/File:Skyline_and_Victoria_Harbour_at_dusk,_view_from_Victoria_Peak,_Hong_Kong,_China_-_%E9%A6%99%E6%B8%AF%EF%BC%8C%E4%B8%AD%E5%9B%BD_(16215094838).jpg">Victoria Harbour at dusk from the Peak by Romain Pontida</a> (CC BY-SA 2.0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:Canton_Tower_at_Night_20230722.jpg">Canton Tower by Tim Wu</a> (CC BY-SA 4.0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:Night_of_Civic_Center_Shenzhen_from_Lianhua_Mountain.jpg">Shenzhen Civic Center by Sparktour</a> (CC BY-SA 4.0) · '
  '<a href="https://commons.wikimedia.org/wiki/File:Dim_Sum_Breakfast.jpg">Dim sum steamer table by afterdog</a> (CC0) · '
@@ -61,7 +61,7 @@ def head(title, desc, slug, og_img, extra_ld=''):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#0d6e56">
 <!-- Google Search Console HTML-tag verification: replace the line below with the tag Google gives you -->
 <!-- <meta name="google-site-verification" content="PASTE_CODE_HERE"> -->
 <meta property="og:type" content="website">
@@ -85,7 +85,7 @@ def header():
     return f'''<header class="nav">
   <a class="brand" href="/" aria-label="Queen Li – home"><span class="mark">Q</span><span class="brand-t">Queen Li</span></a>
   <div class="nav-r">
-    <a class="btn btn-sm" href="{WA}">WhatsApp</a>
+    <a class="btn btn-sm btn-wa" href="{WA}">WhatsApp</a>
     <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
       <nav class="menu-panel" aria-label="All slides">{links}</nav></details>
   </div>
@@ -105,7 +105,7 @@ def slidebar(i):
 RATE = '<p class="rate-badge"><a href="/pricing/">US$288 / day · approx. 8 hours</a></p>'
 
 def ctas(extra=''):
-    return f'<div class="cta"><a class="btn" href="{WA}">Message me on WhatsApp</a>{extra}</div>'
+    return f'<div class="cta"><a class="btn btn-wa" href="{WA}">Message me on WhatsApp</a>{extra}</div>'
 
 def bullets(items):
     return '<ul class="bullets">' + ''.join(
@@ -218,17 +218,17 @@ inner = f'''    <p class="eyebrow">China travel guide &nbsp;·&nbsp; Medical vis
     <p class="rate-badge cover-rate"><a href="/pricing/">US$288 / day · approx. 8 hours</a></p>
     <div class="cta">
       <a class="btn" href="/food/">Cantonese Morning Tea</a>
-      <a class="btn btn-ghost" href="{WA}">WhatsApp</a>
+      <a class="btn btn-wa" href="{WA}">WhatsApp</a>
       <a class="btn btn-ghost" href="/about/">Begin the introduction</a>
     </div>
     <div class="chips" aria-label="Jump to a slide">{chips}</div>'''
 hero_bg = (
     '<div class="hero-slides" aria-hidden="true">'
-    + '<div class="hs">' + picture('hk-harbour', "China travel: Hong Kong's Victoria Harbour skyline glowing at night, seen from Victoria Peak", eager=True, pos='60% center', w=1800, h=851) + '</div>'
-    + '<div class="hs">' + picture('hk-harbour-kowloon', "China travel: Victoria Harbour and the Hong Kong Island skyline at dusk, seen from Kowloon", eager=True, pos='50% center', w=1800, h=848) + '</div>'
-    + '<div class="hs">' + picture('hk-harbour-tst', "China travel: Victoria Harbour and the Wan Chai skyline at night, seen from Tsim Sha Tsui", eager=True, pos='50% 40%', w=1800, h=1200) + '</div>'
+    + '<div class="hs">' + picture('hk-harbour-day', "China travel: Victoria Harbour and the Hong Kong and Kowloon skylines in daylight, seen from Lugard Road on Victoria Peak", eager=True, pos='50% 40%', w=1800, h=1350) + '</div>'
+    + '<div class="hs">' + picture('hk-harbour-ferry', "China travel: the Star Ferry crossing Victoria Harbour in Hong Kong in daylight, with the skyline behind", eager=True, pos='50% center', w=1800, h=1230) + '</div>'
+    + '<div class="hs">' + picture('hk-harbour-dusk', "China travel: Victoria Harbour and the Hong Kong skyline at blue hour, seen from Victoria Peak", eager=True, pos='50% 45%', w=1800, h=906) + '</div>'
     + '</div>'
-    + '<p class="hero-caps" aria-hidden="true"><span>Hong Kong · Victoria Harbour from the Peak</span><span>Hong Kong · Victoria Harbour from Kowloon</span><span>Hong Kong · Victoria Harbour from Tsim Sha Tsui</span></p>'
+    + '<p class="hero-caps" aria-hidden="true"><span>Hong Kong · Victoria Harbour in daylight</span><span>Hong Kong · Star Ferry on the harbour</span><span>Hong Kong · Victoria Harbour at dusk</span></p>'
 )
 s = slide(0, 'cover', None, '', None, 'shade-cover', inner, bg_html=hero_bg)
 b = below('', f'''<p class="eyebrow dark">Welcome</p><h2>China travel, hospital visits and China medical travel support</h2>
@@ -262,7 +262,7 @@ inner = f'''    <p class="eyebrow">Service &nbsp;·&nbsp; Travel reception</p>
               ("Transport","Metro, trains, taxis and cross-border travel"),
               ("Local advice","Customs, dining and practical matters")])}
     {ctas('<a class="btn btn-ghost" href="/chimelong/">Chimelong parks →</a>')}'''
-s = slide(2, 'std', 'starferry', "China travel in Hong Kong: the Star Ferry pier on Victoria Harbour at night", '30% center', 'shade-bottom', inner)
+s = slide(2, 'std', 'starferry', "China travel in Hong Kong: the Star Ferry on Victoria Harbour in daylight", '30% center', 'shade-bottom', inner)
 b = below('', '''<p class="eyebrow dark">Ideas for your days</p><h2>Places we can include</h2>
 <p class="sub">These are examples only. The programme is arranged around your interests and available time.</p>
 <div class="three">
@@ -306,7 +306,7 @@ inner = f'''    <p class="eyebrow">Service &nbsp;·&nbsp; Medical visit assistan
               ("Hospitals used to international patients","25 officially designated in Guangdong, 17 in Guangzhou")])}
     <p class="note on-slide">China medical travel support is limited to registration, appointments, accompaniment and interpreting. I am not a doctor, I provide no medical treatment, and I do not give medical advice.</p>
     {ctas('<a class="btn btn-ghost" href="#more">How it works ↓</a>')}'''
-s = slide(4, 'std medical-bg', 'medical', 'Stethoscope on a plain background, illustrating hospital visit assistance in China for international patients. No hospital is shown or implied.', '50% center', 'shade-heavy', inner)
+s = slide(4, 'std medical-bg', 'medical', 'Stethoscope on a plain background, illustrating hospital visit assistance in China for international patients. No hospital is shown or implied.', '50% center', 'medical-bg', inner)
 b = below('', '''<p class="eyebrow dark" id="more">What to expect</p><h2>A hospital appointment in China, step by step</h2>
 <ol class="steps">
 <li><span>1</span><h3>Tell me what you need</h3><p>The city, when you would like to go, and the hospital or department if you know it. I will help you find a suitable hospital or international clinic.</p></li>
@@ -386,7 +386,7 @@ inner = f'''    <p class="eyebrow">Where I work</p>
     <div class="panels">
       {cpanel('Guangzhou','guangzhou','Canton Tower and the Zhujiang New Town skyline in Guangzhou at night','Canton Tower, Zhujiang New Town and the home of yum cha','50% center')}
       {cpanel('Shenzhen','shenzhen','Shenzhen Civic Center in Futian lit up at night','Futian business district, tech and manufacturing','50% center')}
-      {cpanel('Hong Kong','hk-harbour','Victoria Harbour and the Hong Kong skyline at night from Victoria Peak','Victoria Harbour, an international hub','60% center')}
+      {cpanel('Hong Kong','hk-harbour-day','Victoria Harbour and the Hong Kong and Kowloon skylines in daylight, seen from Lugard Road','Victoria Harbour, an international hub','50% 40%')}
     </div>
     {ctas()}'''
 s = slide(7, 'cities', None, '', None, 'shade-none', inner)
@@ -417,7 +417,7 @@ inner = f'''    <p class="eyebrow">Pricing</p>
     </div>
     <p class="note on-slide strong">{DISC}</p>
     {ctas('<a class="btn btn-ghost" href="#faq">FAQ ↓</a>')}'''
-s = slide(9, 'std', 'hk-harbour', "Hong Kong's Victoria Harbour skyline at night", '60% center', 'shade-heavy', inner)
+s = slide(9, 'std', 'hk-harbour-day', "Hong Kong's Victoria Harbour skyline in daylight, seen from Lugard Road", '50% 40%', 'shade-bottom', inner)
 faq = [
  ("What kind of service is this?", f"{DISC} It is local guiding, interpreting and on-the-ground help for visitors, business travellers and patients."),
  ("Which areas do you cover?", "Guangzhou, Shenzhen and Hong Kong. If your plans include nearby cities in the Pearl River Delta, please message me to discuss."),
