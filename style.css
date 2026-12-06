@@ -50,6 +50,7 @@ a{color:inherit}
 .card{background:var(--navy2);border:1px solid rgba(201,164,92,.22);border-radius:18px;padding:28px 26px}
 .card h3{font-size:26px;margin:14px 0 8px}
 .card p{margin:0;color:#c3c6d6;font-size:15.5px}
+.card p a{color:var(--gold2)}
 .card em{display:block;margin-top:10px;color:var(--gold2);font-style:normal;font-size:14px}
 .ico svg{width:34px;height:34px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .trio{display:grid;gap:22px;margin-top:38px}
