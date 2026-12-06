@@ -190,12 +190,24 @@ html.js.leaving body{opacity:0;transition:opacity .28s ease}
 /* Generic medical still life: slightly darkened to sit under navy typography */
 .medical-bg .slide-bg img{filter:brightness(.72) saturate(.85);animation-name:kb}
 
+/* Yum cha: keep steamer baskets visible; darken only behind the text */
+.food-bg .slide-shade{
+  background:linear-gradient(180deg,rgba(11,16,32,.16) 0%,rgba(11,16,32,.04) 30%,rgba(11,16,32,.42) 58%,rgba(11,16,32,.78) 100%)!important;
+}
+.food-bg .slide-bg img{filter:brightness(1.08) saturate(1.12) contrast(1.05);animation-name:kb}
+@media(min-width:761px){
+  .food-bg .slide-shade{
+    background:linear-gradient(90deg,rgba(11,16,32,.55) 0%,rgba(11,16,32,.22) 46%,rgba(11,16,32,.06) 100%),linear-gradient(180deg,rgba(11,16,32,.12) 0%,transparent 32%,rgba(11,16,32,.6) 100%)!important;
+  }
+}
+
 /* Yum cha dish cards */
 .dishes{display:grid;gap:16px;margin:26px 0 36px}
 @media(min-width:760px){.dishes{grid-template-columns:repeat(3,1fr);gap:20px}}
-.dishes div{background:#fff;border-top:3px solid var(--gold);padding:18px 18px 16px;box-shadow:0 10px 28px rgba(11,16,32,.08)}
-.dishes h3{font-size:24px;margin-bottom:8px}
-.dishes p{margin:0;color:#41465a;font-size:15px}
+.dishes > div{background:#fff;border-top:3px solid var(--gold);padding:0 0 16px;box-shadow:0 10px 28px rgba(11,16,32,.08);overflow:hidden}
+.dishes picture,.dishes img{width:100%;aspect-ratio:4/3;object-fit:cover;height:auto}
+.dishes h3{font-size:24px;margin:14px 18px 8px}
+.dishes p{margin:0 18px;color:#41465a;font-size:15px}
 
 @media(prefers-reduced-motion:reduce){
   .slide-bg img,.hs img{animation:none!important;filter:none;transform:none;will-change:auto}
