@@ -6,6 +6,9 @@ UA = {'User-Agent': 'Mozilla/5.0 (concierge-site image builder; contact queenli0
 os.makedirs('img', exist_ok=True)
 SPEC = {  # name: (commons file, width, jpeg quality)
     'hk-harbour': ('Hong Kong Harbour Night 2019-06-11.jpg', 1800, 74),
+    'hk-harbour-day': ('Overlook Hong Kong Island north coast, Victoria Harbour and Kowloon from middle section of Lugard Road at daytime (enlarged version and better contrast, revised).jpg', 1800, 76),
+    'hk-harbour-ferry': ('On Victoria Harbour. Hong Kong. (29698588556).jpg', 1800, 76),
+    'hk-harbour-dusk': ('Skyline and Victoria Harbour at dusk, view from Victoria Peak, Hong Kong, China - 香港，中国 (16215094838).jpg', 1800, 74),
     'guangzhou':  ('Canton Tower at Night 20230722.jpg', 1200, 76),
     'shenzhen':   ('Night of Civic Center Shenzhen from Lianhua Mountain.jpg', 1200, 76),
     'yumcha':     ('Dim Sum Breakfast.jpg', 1800, 76),
@@ -34,7 +37,7 @@ for name, (title, w, q) in SPEC.items():
         im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     im.save(f'img/{name}.jpg', quality=q, optimize=True, progressive=True)
     im.save(f'img/{name}.webp', quality=q - 4, method=6)
-    if name == 'hk-harbour':
+    if name == 'hk-harbour-day':
         W, H = 1200, 630
         r = max(W / im.width, H / im.height)
         o = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
