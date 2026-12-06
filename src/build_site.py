@@ -56,8 +56,7 @@ def head(title, desc, slug, og_img, extra_ld=''):
 <link rel="canonical" href="{canon}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#eefaf3">
-<!-- Google Search Console HTML-tag verification: replace the line below with the tag Google gives you -->
-<!-- <meta name="google-site-verification" content="PASTE_CODE_HERE"> -->
+<meta name="google-site-verification" content="S2XGy2kQoCY2Me7uuvlXPJzBImp6G3W4BrAAP4xzC2M" />
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Queen Li – Local Guide &amp; Interpreter">
 <meta property="og:title" content="{esc(title)}">
