@@ -10,7 +10,7 @@ SPEC = {  # name: (commons file, width, jpeg quality)
     'shenzhen':   ('Night of Civic Center Shenzhen from Lianhua Mountain.jpg', 1200, 76),
     'yumcha':     ('Simple one person of Yum Cha in the Chinese Restaurant at Tsuen Wan.jpg', 1800, 74),
     'starferry':  ('Star ferry Day star.jpg', 1800, 74),
-    'hospital':   ('Zhujiang Hospital of Southern Medical University 20241015-27.jpg', 1600, 76),
+    'medical':    ('2023 Stetoskop.jpg', 1600, 78),
     'chimelong-safari': ('Asian Elephant at Chimelong Safari Park, Guangzhou.jpg', 1600, 76),
     'chimelong-circus': ('2025 Chimelong International Circus 06.jpg', 1400, 74),
     'cantonfair': ('Aerial View, Canton Fair Complex 20230701-A.jpg', 1600, 74),
@@ -33,3 +33,7 @@ for name, (title, w, q) in SPEC.items():
         l, t = (o.width - W) // 2, (o.height - H) // 2
         o.crop((l, t, l + W, t + H)).save('img/og.jpg', quality=80, optimize=True)
     print(name, im.size)
+
+for stale in ('img/hospital.jpg', 'img/hospital.webp'):
+    if os.path.exists(stale):
+        os.remove(stale)
