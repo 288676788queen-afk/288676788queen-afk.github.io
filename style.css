@@ -225,3 +225,21 @@ html.js.leaving body{opacity:0;transition:opacity .28s ease}
   .cta{margin:6px 0 12px}
   .hero-caps{font-size:11px;left:18px}
 }
+
+.rate-badge{margin:4px 0 16px}
+.rate-badge a{
+  display:inline-block;
+  padding:8px 16px;
+  border:1px solid var(--gold);
+  border-radius:999px;
+  color:var(--gold2);
+  text-decoration:none;
+  letter-spacing:.08em;
+  font-size:14px;
+  font-weight:500;
+  background:rgba(11,16,32,.5);
+}
+.rate-badge a:hover{background:rgba(201,164,92,.22);color:#fff}
+.cover-rate{margin:0 0 18px}
+.cover-rate a{font-size:15.5px;padding:10px 18px;letter-spacing:.12em;background:rgba(201,164,92,.16);border-width:1.5px}
+@media(max-width:560px){.cover-rate a{font-size:14px;padding:8px 14px}}
