@@ -212,10 +212,10 @@ LD_HOME = '<script type="application/ld+json">' + json.dumps({
 # ---------- 1 Home / cover
 chips = ''.join(f'<a class="chip" href="{url(s)}">{esc(l)}</a>' for s, l, _ in SLIDES if s in ('travel','chimelong','medical','food','business','pricing'))
 inner = f'''    <p class="eyebrow">China travel guide &nbsp;·&nbsp; Medical visits &nbsp;·&nbsp; Sourcing</p>
+    <p class="rate-badge cover-rate"><a href="/pricing/">US$288 / day · approx. 8 hours</a></p>
     <h1>China travel and hospital visit assistance in Guangzhou, Shenzhen &amp; Hong&nbsp;Kong</h1>
     <p class="lead">Local guide &nbsp;·&nbsp; Interpreter &nbsp;·&nbsp; Business assistant</p>
     <p class="langs">Native Cantonese · Fluent Mandarin · Professional English</p>
-    <p class="rate-badge cover-rate"><a href="/pricing/">US$288 / day · approx. 8 hours</a></p>
     <div class="cta">
       <a class="btn" href="/food/">Cantonese Morning Tea</a>
       <a class="btn btn-wa" href="{WA}">WhatsApp</a>
@@ -262,7 +262,7 @@ inner = f'''    <p class="eyebrow">Service &nbsp;·&nbsp; Travel reception</p>
               ("Transport","Metro, trains, taxis and cross-border travel"),
               ("Local advice","Customs, dining and practical matters")])}
     {ctas('<a class="btn btn-ghost" href="/chimelong/">Chimelong parks →</a>')}'''
-s = slide(2, 'std', 'starferry', "China travel in Hong Kong: the Star Ferry on Victoria Harbour in daylight", '30% center', 'shade-bottom', inner)
+s = slide(2, 'std', 'hk-harbour-ferry', "China travel in Hong Kong: the Star Ferry crossing Victoria Harbour in daylight, with the skyline behind", '50% center', 'shade-bottom', inner)
 b = below('', '''<p class="eyebrow dark">Ideas for your days</p><h2>Places we can include</h2>
 <p class="sub">These are examples only. The programme is arranged around your interests and available time.</p>
 <div class="three">
@@ -272,7 +272,7 @@ b = below('', '''<p class="eyebrow dark">Ideas for your days</p><h2>Places we ca
 </div>''' + note('Transport, tickets, meals and entry fees are paid separately. See <a href="/pricing/">Pricing</a>.'))
 page(2, 'China Travel Guide: Local Guide & Sightseeing in Guangzhou, Shenzhen and Hong Kong | Queen Li',
      'Plan China travel with a Cantonese local guide: reception on arrival, sightseeing, transport assistance and local advice in Guangzhou, Shenzhen and Hong Kong. US$288 per day.',
-     'starferry.jpg', s, b)
+     'hk-harbour-ferry.jpg', s, b)
 
 
 # ---------- Chimelong (inserted after Travel)
