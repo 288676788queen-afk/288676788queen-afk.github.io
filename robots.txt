@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://288676788queen-afk.github.io/sitemap.xml

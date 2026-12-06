@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Download free-licence photos from Wikimedia Commons, resize and compress for web into ./img/."""
+import json, urllib.request, urllib.parse, io, os
+from PIL import Image
+UA = {'User-Agent': 'Mozilla/5.0 (concierge-site image builder; contact queenli0901@outlook.com)'}
+os.makedirs('img', exist_ok=True)
+SPEC = {  # name: (commons file, width, jpeg quality)
+    'hk-harbour': ('Hong Kong Harbour Night 2019-06-11.jpg', 1800, 74),
+    'guangzhou':  ('Canton Tower at Night 20230722.jpg', 1200, 76),
+    'shenzhen':   ('Night of Civic Center Shenzhen from Lianhua Mountain.jpg', 1200, 76),
+    'yumcha':     ('Simple one person of Yum Cha in the Chinese Restaurant at Tsuen Wan.jpg', 1200, 76),
+}
+def get(url):
+    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
+for name, (title, w, q) in SPEC.items():
+    api = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({
+        'action': 'query', 'titles': 'File:' + title, 'prop': 'imageinfo', 'iiprop': 'url', 'iiurlwidth': w, 'format': 'json'})
+    ii = list(json.loads(get(api))['query']['pages'].values())[0]['imageinfo'][0]
+    im = Image.open(io.BytesIO(get(ii['thumburl']))).convert('RGB')
+    if im.width > w:
+        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    im.save(f'img/{name}.jpg', quality=q, optimize=True, progressive=True)
+    im.save(f'img/{name}.webp', quality=q - 4, method=6)
+    if name == 'hk-harbour':
+        W, H = 1200, 630
+        r = max(W / im.width, H / im.height)
+        o = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+        l, t = (o.width - W) // 2, (o.height - H) // 2
+        o.crop((l, t, l + W, t + H)).save('img/og.jpg', quality=80, optimize=True)
+    print(name, im.size)
