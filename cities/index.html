@@ -90,10 +90,11 @@
     setTimeout(function(){location.href=href;},280);
   }
   if(!reduce){
-    var els=document.querySelectorAll('.slide-inner > *:not(.slidebar), .below .wrap > *');
-    els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=(Math.min(i,8)*70)+'ms';});
+    var below=document.querySelectorAll('.below .wrap > *');
+    below.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=(Math.min(i,8)*70)+'ms';});
     var io=new IntersectionObserver(function(ents){ents.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
-    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+    below.forEach(function(el){io.observe(el);});
+    setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});},1200);
   }
 })();
 </script>
